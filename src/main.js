@@ -1,0 +1,7 @@
+import './css/base.css'
+import './css/toolbar.css'
+import './css/canvas.css'
+import './css/objects.css'
+import './css/modal.css'
+import './css/animator.css'
+import './app.js'

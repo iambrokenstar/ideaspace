@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="96" fill="#0e0e10"/>
+  <rect width="512" height="512" rx="96" fill="url(#grad)" opacity="0.15"/>
+  <defs>
+    <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#5b9cf6"/>
+      <stop offset="100%" style="stop-color:#a78bfa"/>
+    </linearGradient>
+  </defs>
+  <!-- Brain outline -->
+  <g transform="translate(256,256)" fill="none" stroke="url(#grad)" stroke-width="18" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Left hemisphere -->
+    <path d="M-20,-60 C-80,-80 -140,-40 -130,20 C-140,40 -130,80 -80,90 C-60,110 -20,110 -20,80"/>
+    <!-- Right hemisphere -->
+    <path d="M20,-60 C80,-80 140,-40 130,20 C140,40 130,80 80,90 C60,110 20,110 20,80"/>
+    <!-- Center stem -->
+    <line x1="-20" y1="80" x2="20" y2="80"/>
+    <line x1="-20" y1="-60" x2="20" y2="-60"/>
+    <!-- Folds left -->
+    <path d="M-60,-20 C-90,0 -80,30 -60,40"/>
+    <path d="M-100,10 C-120,30 -110,60 -90,70"/>
+    <!-- Folds right -->
+    <path d="M60,-20 C90,0 80,30 60,40"/>
+    <path d="M100,10 C120,30 110,60 90,70"/>
+  </g>
+  <!-- Accent dot -->
+  <circle cx="256" cy="175" r="12" fill="#5b9cf6" opacity="0.8"/>
+</svg>
