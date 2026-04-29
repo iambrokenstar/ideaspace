@@ -1,1 +1,10 @@
 .idea
+node_modules/
+dist/
+dist-electron/
+*.local
+.env
+.DS_Store
+*.icns
+*.ico
+public/icons/icon-*.png

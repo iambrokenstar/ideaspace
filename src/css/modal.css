@@ -1,0 +1,83 @@
+/* ── CONTEXT MENU ── */
+#cm{
+  position:fixed;background:var(--surf);border:1px solid var(--bdr);
+  border-radius:10px;padding:4px;z-index:5000;min-width:190px;
+  box-shadow:0 12px 40px rgba(0,0,0,.6);display:none;
+}
+.ci{padding:11px 14px;font-size:13px;color:var(--txt);border-radius:7px;cursor:pointer;display:flex;align-items:center;gap:8px;-webkit-tap-highlight-color:transparent;}
+.ci:hover,.ci:active{background:var(--surf2)}
+.ci.red{color:var(--red)}
+.csep{height:1px;background:var(--bdr);margin:3px 2px;}
+.clbl{padding:5px 14px 2px;font-size:10px;font-family:var(--mono);color:var(--dim);letter-spacing:.08em;}
+
+/* ── LONG PRESS ring ── */
+#lpr{
+  position:fixed;width:48px;height:48px;border-radius:50%;
+  border:2.5px solid var(--acc);pointer-events:none;display:none;z-index:4999;
+  transform:translate(-50%,-50%) scale(.3);transition:transform .5s ease-out,opacity .4s;opacity:0;
+}
+#lpr.go{display:block;transform:translate(-50%,-50%) scale(1);opacity:1;}
+
+/* ── MODAL ── */
+#mo{
+  position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:8000;
+  display:none;align-items:center;justify-content:center;
+  backdrop-filter:blur(3px);padding:16px;transition:padding .15s;
+}
+#mo.open{display:flex;}
+#mo.draw-mode{padding:4px;}
+.mb{
+  background:var(--surf);border:1px solid var(--bdr);border-radius:14px;
+  padding:22px;width:100%;max-width:500px;
+  box-shadow:0 24px 64px rgba(0,0,0,.6);max-height:92vh;overflow-y:auto;transition:all .15s;
+}
+#mo.draw-mode .mb{
+  max-width:100%;width:100%;height:calc(100vh - 8px);max-height:calc(100vh - 8px);
+  padding:10px;display:flex;flex-direction:column;overflow:hidden;border-radius:10px;
+}
+#mo.draw-mode #amde-normal{display:none!important;}
+#mo.draw-mode #amde-draw{flex:1;min-height:0;display:flex!important;}
+#mo.draw-mode .anim-canvas-wrap{flex:1;min-height:0;}
+
+/* ── MODAL FORM ELEMENTS ── */
+.mt{font-size:13px;font-family:var(--mono);font-weight:500;color:var(--acc);letter-spacing:.08em;margin-bottom:16px;}
+.mf{margin-bottom:13px;}
+.ml{font-size:11px;font-family:var(--mono);color:var(--dim);margin-bottom:5px;display:block;}
+.mi,.ms,.mta{
+  width:100%;padding:9px 11px;background:var(--surf2);border:1px solid var(--bdr);
+  border-radius:7px;color:var(--txt);font-family:var(--sans);font-size:13px;
+  outline:none;transition:border-color .15s;-webkit-appearance:none;
+}
+.mi:focus,.ms:focus,.mta:focus{border-color:var(--acc);}
+.ms{cursor:pointer;}.mta{min-height:70px;resize:vertical;}
+.ma{display:flex;gap:8px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap;}
+.btn{padding:8px 16px;border-radius:7px;border:1px solid var(--bdr);font-size:12px;font-family:var(--mono);cursor:pointer;transition:all .12s;touch-action:manipulation;white-space:nowrap;}
+.bg{background:transparent;color:var(--dim);}.bg:hover,.bg:active{background:var(--surf2);color:var(--txt);}
+.bp{background:var(--acc);color:#fff;border-color:var(--acc);}.bp:hover,.bp:active{opacity:.85;}
+.bd{background:var(--red);color:#fff;border-color:var(--red);}
+.asf{display:none;margin-top:8px;}.asf.vis{display:block;}
+
+/* ── TOAST ── */
+#toast{
+  position:fixed;bottom:44px;left:50%;
+  transform:translateX(-50%) translateY(16px);
+  background:var(--surf2);border:1px solid var(--bdr);color:var(--txt);
+  font-size:12px;font-family:var(--mono);padding:8px 18px;border-radius:20px;
+  opacity:0;pointer-events:none;transition:all .2s;z-index:9000;white-space:nowrap;
+}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+/* ── EASING GRAPH ── */
+.ease-graph-wrap{position:relative;touch-action:none;}
+canvas.ease-graph{display:block;border-radius:6px;cursor:crosshair;touch-action:none;}
+.ease-presets{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:8px;}
+.ease-preset{
+  padding:3px 9px;border-radius:5px;border:1px solid var(--bdr);
+  background:transparent;color:var(--dim);font-size:11px;font-family:var(--mono);
+  cursor:pointer;transition:all .12s;
+}
+.ease-preset:hover,.ease-preset.on{background:var(--surf2);color:var(--acc);border-color:var(--acc);}
+
+/* ── SPEED ANIM CONTROLS ── */
+.anim-speed-row{display:flex;align-items:center;gap:8px;padding:6px 0 2px;}
+.anim-speed-lbl{font-size:11px;font-family:var(--mono);color:var(--dim);white-space:nowrap;}
